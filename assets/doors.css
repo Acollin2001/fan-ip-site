@@ -38,39 +38,17 @@
 .world-card:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 .world-card[aria-pressed="true"]{border-color:var(--gold);background:var(--plate)}
 .world-card[aria-pressed="true"]:after{content:"Your world";position:absolute;top:var(--s4);right:var(--s4);padding:.35em .7em;border-radius:999px;background:var(--gold);color:var(--ink);font:600 .75rem/1 var(--font-body);letter-spacing:.02em}
-.world-k{margin-block-start:var(--s4);color:var(--ivory-muted);text-transform:uppercase;letter-spacing:.08em;font:500 .75rem/1.2 var(--font-body)}
+
 .world-name{font-family:var(--font-display);font-weight:500;font-size:clamp(1.5rem,2.2vw,2.125rem);line-height:1.05;letter-spacing:-.015em}
 .world-line{color:var(--ivory-muted);font:400 .9375rem/1.4 var(--font-body)}
 .world-status{min-block-size:1.5em;margin-block-start:var(--s5);color:var(--ivory);font:500 1rem/1.5 var(--font-body)}
 .world-status a{color:var(--gold);text-underline-offset:.25em}
 
-/* The drawings: off until the card is pointed at or chosen. */
-.world-art{display:block;inline-size:100%;block-size:auto;overflow:visible}
-.world-art .line,.world-art .line-rect,.world-art .lamp-head,.world-art .sign-text{fill:none;stroke:var(--ivory-muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
-.world-art .crowd circle,.world-art .goods > *{fill:var(--ivory-muted);transition:fill .4s}
-.world-art .crowd--lit circle{fill:var(--gold);opacity:0;transition:opacity .4s .15s}
-.world-art .lamps circle{fill:var(--rule-dark);transition:fill .3s}
-.world-art .beam{fill:var(--signal);opacity:0;transition:opacity .5s}
-.world-art .glow{fill:var(--signal);opacity:0;transition:opacity .5s}
-.world-art .sign{fill:none;stroke:var(--ivory-muted);stroke-width:2;transition:fill .4s,stroke .4s}
-.world-art .knob,.world-art .mic-head{fill:var(--ivory-muted)}
-.world-art .curtain{transition:transform .8s var(--ease-cut)}
-.world-art .cloth{fill:#3a2a22;stroke:var(--ivory-muted);stroke-width:2}
-.world-art .fold{fill:none;stroke:#5a4033;stroke-width:2}
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .line,
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .line-rect,
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .lamp-head{stroke:var(--ivory)}
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .lamps circle{fill:var(--signal)}
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .beam{opacity:.16}
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .glow{opacity:.14}
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .crowd circle,
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .goods > *{fill:var(--ivory)}
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .crowd--lit circle{opacity:1;fill:var(--gold)}
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .sign{fill:var(--gold);stroke:var(--gold)}
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .sign-text{stroke:var(--ink)}
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .curtain--l{transform:translateX(-96px)}
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .curtain--r{transform:translateX(96px)}
-.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .mic-head{fill:var(--gold)}
+/* The photos: real fans in each world, full bleed at the top of the card.
+   Slightly muted until the card is pointed at or chosen. */
+.world-card{overflow:hidden}
+.world-photo{display:block;inline-size:calc(100% + 2 * var(--s5));max-inline-size:none;block-size:auto;aspect-ratio:3 / 2;margin:calc(-1 * var(--s5)) calc(-1 * var(--s5)) var(--s3);object-fit:cover;background:var(--plate);filter:saturate(.8) brightness(.92);transition:filter .4s}
+.world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .world-photo{filter:none}
 
 /* The gold slash that crosses the screen when a world is picked. */
 .world-sweep{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden}
@@ -90,13 +68,13 @@
 .prod-adapt[hidden]{display:none}
 
 @media (prefers-reduced-motion: reduce){
-  .world-card,.world-art *{transition:none}
+  .world-card,.world-photo{transition:none}
 }
 @media (max-width: 1023px){
   .world-grid{grid-template-columns:minmax(0,1fr)}
-  .world-card{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:var(--s4);row-gap:var(--s1);align-items:start}
-  .world-art{grid-row:1 / 4}
-  .world-k{margin-block-start:0}
+  .world-card{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:var(--s5);row-gap:var(--s1);align-items:start}
+  .world-photo{grid-row:1 / 4;align-self:stretch;inline-size:calc(100% + var(--s5));block-size:calc(100% + 2 * var(--s5));min-block-size:9rem;aspect-ratio:auto;margin:calc(-1 * var(--s5)) 0 calc(-1 * var(--s5)) calc(-1 * var(--s5))}
+  .world-cta{align-self:end}
   .world-card[aria-pressed="true"]:after{position:static;grid-column:2;justify-self:start;margin-block-start:var(--s2)}
   .world{padding-block:var(--s8)}
 }

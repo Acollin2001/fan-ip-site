@@ -23,7 +23,7 @@
 .aud-card{display:flex;flex-direction:column;gap:var(--s3);block-size:100%;padding:var(--s5);border:1px solid var(--rule);color:var(--ink);text-decoration:none;transition:border-color .2s}
 .aud-card:hover{border-color:var(--ink)}
 .aud-card:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.aud-k{color:var(--ink-muted);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
+.aud-k{color:var(--ink);font:600 1rem/1.3 var(--font-body)}
 .aud-line{font-family:var(--font-display);font-weight:500;font-size:clamp(1.25rem,1.7vw,1.625rem);line-height:1.12;letter-spacing:-.01em}
 .aud-line:after{content:" →";color:var(--burnished)}
 

@@ -1,6 +1,6 @@
 import "./header-AsSSiagq.js";
 import "./page-CEiblalE.js";
-// Words each world uses in the mission builder preview (fictional worlds, from the signature demos).
+// Words each world uses in the mission builder preview (fictional worlds, from the flagship demos).
 const q = {
     aldermoor: { points: "points", missions: "Missions" },
     aube: { points: "petals", missions: "Rituels" },

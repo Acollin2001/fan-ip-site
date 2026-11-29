@@ -118,7 +118,7 @@ function init(form) {
       `${int(viewsMonth)} ÷ 1,000 × ${euro(cpm)} = ${euro(valueMonth)}.`;
 
     // The plan that fits the members typed, and a demo link that carries the estimate to the booking form.
-    const [plan, limit] = PLANS.find(([, max]) => members <= max) || ["Signature", Infinity];
+    const [plan, limit] = PLANS.find(([, max]) => members <= max) || ["Legacy", Infinity];
     out("plan").replaceChildren(
       `For ${int(members)} active ${members === 1 ? "member" : "members"}, `,
       Object.assign(document.createElement("a"), { href: `pricing.html#${plan.toLowerCase()}-name`, textContent: plan }),

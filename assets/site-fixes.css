@@ -250,13 +250,21 @@ h1.hero-promise{text-wrap:balance}
   .hero:has(.hero-plan){display:flex;flex-direction:column;justify-content:flex-end;padding-block:calc(var(--header-h) + 96px) calc(var(--hero-bottom) + var(--h1-h) + 48px)}
   .hero:has(.hero-plan) .hero-lead-block{position:relative;inset:auto;margin-inline:var(--margin)}
 }
-/* Dec 2026: the ticker is gone, so the hero no longer fills the whole screen.
-   The lead starts just under the menu and the hero is as tall as its content:
-   no empty band of 1s above the text on tall windows. */
+/* Dec 2026: the ticker is gone. From 1024px the hero reads as a diagonal:
+   the promise on top, the big headline below it, and the lead with its
+   buttons in the free space to the right of "into impact.", on the same
+   bottom line. The hero is as tall as its content: no empty band. */
 @media (min-width: 1024px){
-  .hero{min-block-size:0;display:flex;flex-direction:column;justify-content:flex-start;padding-block:calc(var(--header-h) + 72px) calc(var(--hero-bottom) + var(--h1-h) + 56px)}
-  .hero .hero-lead-block{position:relative;inset:auto;margin-inline:var(--margin)}
+  .hero,.hero:has(.hero-plan){--h1-size: clamp(3.5rem, 10.4vw, 12rem);min-block-size:0;display:block;padding-block:calc(var(--header-h) + 64px) calc(var(--hero-bottom) + var(--h1-h) + 40px)}
+  .hero .hero-lead-block,.hero:has(.hero-plan) .hero-lead-block{position:static;display:block;margin-inline:var(--margin)}
+  .hero .hero-promise{max-inline-size:none;margin:0 !important;font-size:clamp(2.5rem,4.4vw,5rem);line-height:1.02}
+  .hero-side{position:absolute;z-index:1;right:var(--margin);bottom:calc(var(--hero-bottom) + .06 * var(--h1-size));inline-size:min(30rem,calc(100% - 2 * var(--margin) - 6.35 * var(--h1-size) - var(--gap)))}
+  .hero-side .hero-lead{max-inline-size:none;margin:0}
+  .hero-side .hero-plan{margin-block-start:var(--s3)}
+  .hero-side .hero-actions{flex-wrap:wrap;row-gap:var(--s2);margin-block-start:var(--s5)}
+  .hero + .why{padding-block-start:var(--s8)}
 }
+
 
 /* Pricing questions: five short answers under the plans, folded. */
 .plan-faq{margin-block-start:var(--s6);display:grid;gap:var(--s2)}
@@ -274,3 +282,10 @@ h1.hero-promise{text-wrap:balance}
 @media (hover: hover) and (pointer: fine) and (max-width: 767px){ .why-verbs .why-hint{display:none} }
 .hero-plan.hero-value{color:var(--ivory)}
 .price-plans{display:block;margin-block-start:var(--s3);font-size:1.0625rem;line-height:1.55}
+
+/* Dec 2026: tablets, no empty band under the buttons. */
+@media (min-width: 768px) and (max-width: 1023px){
+  .hero{padding-block-end:var(--s8)}
+  .hero-side .hero-lead{max-inline-size:32em}
+  .hero + .why{padding-block-start:var(--s8)}
+}

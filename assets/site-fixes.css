@@ -250,13 +250,14 @@ h1.hero-promise{text-wrap:balance}
   .hero:has(.hero-plan){display:flex;flex-direction:column;justify-content:flex-end;padding-block:calc(var(--header-h) + 96px) calc(var(--hero-bottom) + var(--h1-h) + 48px)}
   .hero:has(.hero-plan) .hero-lead-block{position:relative;inset:auto;margin-inline:var(--margin)}
 }
-/* Dec 2026: the ticker is gone. From 1024px the hero reads as a diagonal:
-   the promise on top, the big headline below it, and the lead with its
-   buttons in the free space to the right of "into impact.", on the same
-   bottom line. The hero is as tall as its content: no empty band. */
+/* Dec 2026: the ticker is gone. From 1024px the hero fills the screen and
+   reads as a diagonal: the promise centred in the space above the big
+   headline, the headline at the bottom, and the lead with its buttons in the
+   free space to the right of "into impact.", on the same bottom line. */
 @media (min-width: 1024px){
-  .hero,.hero:has(.hero-plan){--h1-size: clamp(3.5rem, 10.4vw, 12rem);min-block-size:0;display:block;padding-block:calc(var(--header-h) + 64px) calc(var(--hero-bottom) + var(--h1-h) + 40px)}
-  .hero .hero-lead-block,.hero:has(.hero-plan) .hero-lead-block{position:static;display:block;margin-inline:var(--margin)}
+  .hero,.hero:has(.hero-plan){--h1-size: clamp(3.5rem, 10.4vw, 12rem);--hero-bottom: 80px;min-block-size:max(100svh,640px);display:flex;flex-direction:column;justify-content:flex-start;padding-block:calc(var(--header-h) + 40px) calc(var(--hero-bottom) + var(--h1-h) + 40px)}
+  .hero .hero-lead-block,.hero:has(.hero-plan) .hero-lead-block{position:static;display:block;margin-inline:var(--margin);margin-block:auto}
+  .hero .hero-caption{bottom:28px}
   .hero .hero-promise{max-inline-size:none;margin:0 !important;font-size:clamp(2.5rem,4.4vw,5rem);line-height:1.02}
   .hero-side{position:absolute;z-index:1;right:var(--margin);bottom:calc(var(--hero-bottom) + .06 * var(--h1-size));inline-size:min(30rem,calc(100% - 2 * var(--margin) - 6.35 * var(--h1-size) - var(--gap)))}
   .hero-side .hero-lead{max-inline-size:none;margin:0}

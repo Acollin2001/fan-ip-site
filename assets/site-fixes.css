@@ -255,9 +255,8 @@ h1.hero-promise{text-wrap:balance}
    headline, the headline at the bottom, and the lead with its buttons in the
    free space to the right of "into impact.", on the same bottom line. */
 @media (min-width: 1024px){
-  .hero,.hero:has(.hero-plan){--h1-size: clamp(3.5rem, 10.4vw, 12rem);--hero-bottom: 80px;min-block-size:max(100svh,640px);display:flex;flex-direction:column;justify-content:flex-start;padding-block:calc(var(--header-h) + 40px) calc(var(--hero-bottom) + var(--h1-h) + 40px)}
+  .hero,.hero:has(.hero-plan){--h1-size: clamp(3.5rem, 10.4vw, 12rem);--hero-bottom: 56px;min-block-size:max(100svh,640px);display:flex;flex-direction:column;justify-content:flex-start;padding-block:calc(var(--header-h) + 40px) calc(var(--hero-bottom) + var(--h1-h) + 40px)}
   .hero .hero-lead-block,.hero:has(.hero-plan) .hero-lead-block{position:static;display:block;margin-inline:var(--margin);margin-block:auto}
-  .hero .hero-caption{bottom:28px}
   .hero .hero-promise{max-inline-size:none;margin:0 !important;font-size:clamp(2.5rem,4.4vw,5rem);line-height:1.02}
   .hero-side{position:absolute;z-index:1;right:var(--margin);bottom:calc(var(--hero-bottom) + .06 * var(--h1-size));inline-size:min(30rem,calc(100% - 2 * var(--margin) - 6.35 * var(--h1-size) - var(--gap)))}
   .hero-side .hero-lead{max-inline-size:none;margin:0}
@@ -289,4 +288,8 @@ h1.hero-promise{text-wrap:balance}
   .hero{padding-block-end:var(--s8)}
   .hero-side .hero-lead{max-inline-size:32em}
   .hero + .why{padding-block-start:var(--s8)}
+}
+/* No caption under the headline any more: phones close the gap too. */
+@media (max-width: 1023px){
+  .hero .hero-lead-block{margin-block-start:var(--s7)}
 }

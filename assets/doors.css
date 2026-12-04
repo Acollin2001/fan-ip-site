@@ -74,9 +74,16 @@
   .world-grid{grid-template-columns:minmax(0,1fr)}
   .world-card{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:var(--s5);row-gap:var(--s1);align-items:start}
   .world-photo{grid-row:1 / 4;align-self:stretch;inline-size:calc(100% + var(--s5));block-size:calc(100% + 2 * var(--s5));min-block-size:9rem;aspect-ratio:auto;margin:calc(-1 * var(--s5)) 0 calc(-1 * var(--s5)) calc(-1 * var(--s5))}
-  .world-cta{align-self:end}
+  .world-cta{align-self:end;justify-self:start}
   .world-card[aria-pressed="true"]:after{position:static;grid-column:2;justify-self:start;margin-block-start:var(--s2)}
   .world{padding-block:var(--s8)}
+}
+
+/* Phones: photo on top, a wide strip, so the button keeps one line. */
+@media (max-width: 599px){
+  .world-card{display:flex}
+  .world-photo{inline-size:calc(100% + 2 * var(--s5));block-size:auto;min-block-size:0;aspect-ratio:2 / 1;margin:calc(-1 * var(--s5)) calc(-1 * var(--s5)) var(--s2)}
+  .world-cta{align-self:flex-start;margin-block-start:var(--s3)}
 }
 
 /* Three door cards instead of four. */

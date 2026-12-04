@@ -7,7 +7,7 @@
 // The first line sets French spacing (no-break spaces before : ; ? ! and €,
 // between thousands). Links go to ../ for the pages that exist in English
 // only (FAQ, reach calculator) and stay in fr/ for the French pages.
-// Plan names (Starter, Club, Season, Signature) and the demo names stay as
+// Plan names (Starter, Club, Season, Legacy) and the demo names stay as
 // they are. Facts only: same plans, prices and figures as the English pages.
 
 export const UI_FR = {

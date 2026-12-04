@@ -49,7 +49,7 @@
 .world-card{overflow:hidden}
 .world-photo{display:block;inline-size:calc(100% + 2 * var(--s5));max-inline-size:none;block-size:auto;aspect-ratio:3 / 2;margin:calc(-1 * var(--s5)) calc(-1 * var(--s5)) var(--s3);object-fit:cover;background:var(--plate);filter:saturate(.8) brightness(.92);transition:filter .4s}
 .world-card:is(:hover,:focus-visible,[aria-pressed="true"]) .world-photo{filter:none}
-.world-card[data-door-pick="brand"] .world-photo{object-position:70% 0%}
+.world-card[data-door-pick="sport"] .world-photo{object-position:40% 30%}
 
 /* The gold slash that crosses the screen when a world is picked. */
 .world-sweep{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden}

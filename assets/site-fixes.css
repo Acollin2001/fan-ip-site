@@ -250,6 +250,13 @@ h1.hero-promise{text-wrap:balance}
   .hero:has(.hero-plan){display:flex;flex-direction:column;justify-content:flex-end;padding-block:calc(var(--header-h) + 96px) calc(var(--hero-bottom) + var(--h1-h) + 48px)}
   .hero:has(.hero-plan) .hero-lead-block{position:relative;inset:auto;margin-inline:var(--margin)}
 }
+/* Dec 2026: the ticker is gone, so the hero no longer fills the whole screen.
+   The lead starts just under the menu and the hero is as tall as its content:
+   no empty band of 1s above the text on tall windows. */
+@media (min-width: 1024px){
+  .hero{min-block-size:0;display:flex;flex-direction:column;justify-content:flex-start;padding-block:calc(var(--header-h) + 72px) calc(var(--hero-bottom) + var(--h1-h) + 56px)}
+  .hero .hero-lead-block{position:relative;inset:auto;margin-inline:var(--margin)}
+}
 
 /* Pricing questions: five short answers under the plans, folded. */
 .plan-faq{margin-block-start:var(--s6);display:grid;gap:var(--s2)}

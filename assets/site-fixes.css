@@ -250,20 +250,25 @@ h1.hero-promise{text-wrap:balance}
   .hero:has(.hero-plan){display:flex;flex-direction:column;justify-content:flex-end;padding-block:calc(var(--header-h) + 96px) calc(var(--hero-bottom) + var(--h1-h) + 48px)}
   .hero:has(.hero-plan) .hero-lead-block{position:relative;inset:auto;margin-inline:var(--margin)}
 }
-/* Dec 2026: the ticker is gone. From 1024px the hero fills the screen and
-   reads as a diagonal: the promise centred in the space above the big
-   headline, the headline at the bottom, and the lead with its buttons in the
-   free space to the right of "into impact.", on the same bottom line. */
+/* Dec 2026 (after the expert review, 00-pilotage/revues-et-avis/
+   2026-12-04-equilibre-haut-accueil): from 1024px the hero fills the screen
+   in two full-width rows. Top: the promise on the left, the lead and buttons
+   on the right, on one bottom line. Bottom: the big headline, "Turn fandom"
+   on the left and "into impact." on the right, so both sides carry weight.
+   The headline grows with the window height as well as its width. */
 @media (min-width: 1024px){
-  .hero,.hero:has(.hero-plan){--h1-size: clamp(3.5rem, 10.4vw, 12rem);--hero-bottom: 56px;min-block-size:max(100svh,640px);display:flex;flex-direction:column;justify-content:flex-start;padding-block:calc(var(--header-h) + 40px) calc(var(--hero-bottom) + var(--h1-h) + 40px)}
-  .hero .hero-lead-block,.hero:has(.hero-plan) .hero-lead-block{position:static;display:block;margin-inline:var(--margin);margin-block:auto}
-  .hero .hero-promise{max-inline-size:none;margin:0 !important;font-size:clamp(2.5rem,4.4vw,5rem);line-height:1.02}
-  .hero-side{position:absolute;z-index:1;right:var(--margin);bottom:calc(var(--hero-bottom) + .06 * var(--h1-size));inline-size:min(30rem,calc(100% - 2 * var(--margin) - 6.35 * var(--h1-size) - var(--gap)))}
+  .hero,.hero:has(.hero-plan){--h1-size: clamp(3.5rem, min(12.4vw, calc((100svh - var(--header-h) - 400px) / 1.76)), 15rem);min-block-size:max(100svh,640px);display:flex;flex-direction:column;justify-content:space-between;padding-block:calc(var(--header-h) + 48px) 40px}
+  .hero .hero-lead-block,.hero:has(.hero-plan) .hero-lead-block{order:1;position:static;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;margin:0 var(--margin)}
+  .hero .hero-promise{grid-column:1 / span 8;grid-row:1;align-self:end;max-inline-size:none;margin:0 !important;font-size:clamp(2.5rem,4.3vw,5.25rem);line-height:1.02}
+  .hero-side{grid-column:9 / -1;grid-row:1}
   .hero-side .hero-lead{max-inline-size:none;margin:0}
   .hero-side .hero-plan{margin-block-start:var(--s3)}
   .hero-side .hero-actions{flex-wrap:wrap;row-gap:var(--s2);margin-block-start:var(--s5)}
+  .hero .hero-h1{order:2;position:static;inline-size:auto;margin:var(--s8) var(--margin) 0;text-align:start}
+  .hero .hero-h1__l2{display:block;text-align:end}
   .hero + .why{padding-block-start:var(--s8)}
 }
+
 
 
 /* Pricing questions: five short answers under the plans, folded. */

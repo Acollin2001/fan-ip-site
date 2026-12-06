@@ -250,24 +250,31 @@ h1.hero-promise{text-wrap:balance}
   .hero:has(.hero-plan){display:flex;flex-direction:column;justify-content:flex-end;padding-block:calc(var(--header-h) + 96px) calc(var(--hero-bottom) + var(--h1-h) + 48px)}
   .hero:has(.hero-plan) .hero-lead-block{position:relative;inset:auto;margin-inline:var(--margin)}
 }
-/* Dec 2026 (after the expert review, 00-pilotage/revues-et-avis/
-   2026-12-04-equilibre-haut-accueil): from 1024px the hero fills the screen
-   in two full-width rows. Top: the promise on the left, the lead and buttons
-   on the right, on one bottom line. Bottom: the big headline, "Turn fandom"
-   on the left and "into impact." on the right, so both sides carry weight.
-   The headline grows with the window height as well as its width. */
+/* Dec 2026, second pass (Alexis, 6 Dec: headline too low, a hole above it,
+   the "1" pattern over the texts, "into impact." on the right looked odd).
+   From 1024px: the big headline first, at the top, both lines on the left;
+   under it one row, the promise on the left and the lead and buttons on the
+   right. The hero is as tall as its content, so nothing waits below the fold.
+   The headline size follows the window width and height. */
 @media (min-width: 1024px){
-  .hero,.hero:has(.hero-plan){--h1-size: clamp(3.5rem, min(12.4vw, calc((100svh - var(--header-h) - 400px) / 1.76)), 15rem);min-block-size:max(100svh,640px);display:flex;flex-direction:column;justify-content:space-between;padding-block:calc(var(--header-h) + 48px) 40px}
-  .hero .hero-lead-block,.hero:has(.hero-plan) .hero-lead-block{order:1;position:static;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;margin:0 var(--margin)}
-  .hero .hero-promise{grid-column:1 / span 8;grid-row:1;align-self:end;max-inline-size:none;margin:0 !important;font-size:clamp(2.5rem,4.3vw,5.25rem);line-height:1.02}
-  .hero-side{grid-column:9 / -1;grid-row:1}
+  .hero,.hero:has(.hero-plan){--h1-size: clamp(3.5rem, min(11vw, calc((100svh - var(--header-h) - 360px) / 1.8)), 13.5rem);min-block-size:0;display:flex;flex-direction:column;justify-content:flex-start;padding-block:calc(var(--header-h) + 40px) var(--s8)}
+  .hero .hero-h1{order:0;position:static;inline-size:fit-content;max-inline-size:calc(100% - 2 * var(--margin));margin:0 var(--margin);text-align:start}
+  .hero .hero-h1__l2{display:block;text-align:start}
+  .hero .hero-lead-block,.hero:has(.hero-plan) .hero-lead-block{order:1;position:static;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start;margin:var(--s6) var(--margin) 0;padding-block-start:var(--s5);border-block-start:1px solid var(--rule-dark)}
+  .hero .hero-promise{grid-column:1 / span 6;grid-row:1;max-inline-size:none;margin:0 !important;font-size:clamp(2rem,3vw,3.5rem);line-height:1.05}
+  .hero-side{grid-column:8 / -1;grid-row:1}
   .hero-side .hero-lead{max-inline-size:none;margin:0}
   .hero-side .hero-plan{margin-block-start:var(--s3)}
   .hero-side .hero-actions{flex-wrap:wrap;row-gap:var(--s2);margin-block-start:var(--s5)}
-  .hero .hero-h1{order:2;position:static;inline-size:auto;margin:var(--s8) var(--margin) 0;text-align:start}
-  .hero .hero-h1__l2{display:block;text-align:end}
   .hero + .why{padding-block-start:var(--s8)}
 }
+/* The "1" pattern: from tablets up, in the top right corner beside the
+   headline, away from the texts; and always behind them, never over them. */
+@media (min-width: 768px){
+  .hero:before{background-position:right var(--margin) top var(--header-h);-webkit-mask-image:radial-gradient(ellipse 32% 50% at 100% 0%,#000 25%,transparent 100%);mask-image:radial-gradient(ellipse 32% 50% at 100% 0%,#000 25%,transparent 100%)}
+}
+.hero{isolation:isolate}
+.hero:before{z-index:-1}
 
 
 

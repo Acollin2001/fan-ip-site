@@ -1,0 +1,37 @@
+/* Option B of the home hero (preview only, 6 Dec 2026): texts on the left,
+   a rendered phone with the Aldermoor member app on the right. Loaded only
+   by index-b.html; removed before merge if option A is kept. */
+.hero.hero--b{display:block;min-block-size:max(100svh,640px);padding:calc(var(--header-h) + 40px) var(--margin) 48px}
+.hero--b .hero-sparks{display:none}
+.hero--b:before{-webkit-mask-image:radial-gradient(ellipse 60% 70% at 0% 0%,rgba(0,0,0,.45) 30%,transparent 100%),radial-gradient(ellipse 40% 45% at 78% 55%,rgba(0,0,0,.6) 20%,transparent 100%);mask-image:radial-gradient(ellipse 60% 70% at 0% 0%,rgba(0,0,0,.45) 30%,transparent 100%),radial-gradient(ellipse 40% 45% at 78% 55%,rgba(0,0,0,.6) 20%,transparent 100%)}
+.hb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;min-block-size:calc(max(100svh,640px) - var(--header-h) - 88px)}
+.hb-text{grid-column:1 / span 6;display:flex;flex-direction:column;align-items:flex-start}
+.hb-title .hero-h1__w{display:inline}
+.hb-title{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(3.5rem,min(6.6vw,11svh),8.5rem);line-height:.9;letter-spacing:-.03em;color:var(--ivory);white-space:nowrap}
+.hb-promise{margin:var(--s6) 0 0;font-family:var(--font-display);font-weight:500;font-size:clamp(1.5rem,2.2vw,2.375rem);line-height:1.08;letter-spacing:-.015em;color:var(--ivory)}
+.hb-lead{margin:var(--s4) 0 0;max-inline-size:34em;font-size:clamp(1.0625rem,1.15vw,1.25rem);line-height:1.5;color:var(--ivory-muted)}
+.hb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);margin-block-start:var(--s5)}
+.hb-link{color:var(--ivory);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;min-block-size:44px;display:inline-flex;align-items:center}
+.hb-link:hover{color:var(--gold)}
+.hb-perks{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin:var(--s7) 0 0;padding:var(--s4) 0 0;list-style:none;border-block-start:1px solid var(--rule-dark);font-size:.9375rem;color:var(--ivory-muted)}
+.hb-perks li{display:flex;align-items:center;gap:.6em}
+.hb-perks li:before{content:"/";color:var(--gold);font-weight:600}
+.hb-visual{grid-column:7 / -1;margin:0;display:flex;justify-content:center;align-items:center;block-size:100%}
+.hb-visual img{display:block;inline-size:auto;max-inline-size:100%;block-size:auto;max-block-size:calc(100svh - var(--header-h) - 64px);object-fit:contain}
+
+@media (max-width: 1023px){
+  .hero.hero--b{min-block-size:0;padding:calc(var(--header-h) + 48px) var(--margin) 64px}
+  .hb{display:flex;flex-direction:column;align-items:stretch;min-block-size:0}
+  .hb-title{font-size:clamp(3.25rem,11vw,6rem)}
+  .hb-visual{margin-block-start:var(--s6)}
+  .hb-visual img{max-inline-size:min(100%,560px);max-block-size:none}
+  .hero--b:before{-webkit-mask-image:radial-gradient(ellipse 90% 30% at 100% 100%,#000 25%,transparent 100%);mask-image:radial-gradient(ellipse 90% 30% at 100% 100%,#000 25%,transparent 100%)}
+}
+@media (max-width: 599px){
+  .hb-title{font-size:clamp(2.5rem,12.6vw,4rem)}
+  .hb-promise{font-size:clamp(1.5rem,6.6vw,2rem)}
+  .hb-actions .btn{flex:1 1 100%;justify-content:center}
+  .hb-perks{gap:var(--s2) var(--s4);margin-block-start:var(--s6)}
+  .hb-title{white-space:nowrap}
+}
+.hero--b + .why{padding-block-start:var(--s8)}

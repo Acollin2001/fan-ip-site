@@ -36,3 +36,14 @@
   .hb-title{white-space:nowrap}
 }
 .hero--b + .why{padding-block-start:var(--s8)}
+@media (min-width: 1024px){
+  .hero.hero--b{padding-block:calc(var(--header-h) + 16px) 16px;overflow:visible;position:relative;z-index:1}
+  .hb{min-block-size:calc(max(100svh,640px) - var(--header-h) - 32px)}
+  .hb-text{grid-column:1 / span 6}
+  .hb-visual{grid-column:7 / -1;justify-content:flex-end}
+  .hb-visual img{max-block-size:calc(max(100svh,640px) - var(--header-h) - 24px)}
+}
+@media (min-width: 1280px){
+  .hb-visual{align-self:start;block-size:auto}
+  .hb-visual img{max-block-size:none;block-size:calc((max(100svh,640px) - var(--header-h)) * 1.08);inline-size:auto;max-inline-size:none}
+}

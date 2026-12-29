@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds assets/nnbsp.woff2: a font with a single blank glyph, the narrow
 no-break space (U+202F) that French puts between thousands (1 500) and before
-; ? ! and inside « ». Clash Display and General Sans have no such glyph, so
+; ? ! and inside « ». Funnel Display and Funnel Sans have no such glyph, so
 browsers borrowed one from whatever system font they found, sometimes almost
 zero wide. assets/lang.css adds this face to both families for U+202F only.
 
@@ -13,7 +13,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 UPM = 1000
-WIDTH = 170  # a little under the word space of Clash Display and General Sans
+WIDTH = 170  # a little under the word space of Funnel Display and Funnel Sans
 
 fb = FontBuilder(UPM, isTTF=True)
 fb.setupGlyphOrder([".notdef", "nnbsp"])

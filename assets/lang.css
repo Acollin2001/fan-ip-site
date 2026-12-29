@@ -43,12 +43,12 @@
    sometimes almost zero wide. This blank glyph fills that one character.
    Same descriptors as each face in style.css, so the two join up.
    Built by .github/scripts/make-nnbsp-font.py. */
-@font-face{font-family:"Clash Display";src:url(./nnbsp.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+202F}
-@font-face{font-family:"Clash Display";src:url(./nnbsp.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+202F}
-@font-face{font-family:"Clash Display";src:url(./nnbsp.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+202F}
-@font-face{font-family:"General Sans";src:url(./nnbsp.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+202F}
-@font-face{font-family:"General Sans";src:url(./nnbsp.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+202F}
-@font-face{font-family:"General Sans";src:url(./nnbsp.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+202F}
+@font-face{font-family:"Funnel Display";src:url(./nnbsp.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap;unicode-range:U+202F}
+
+
+@font-face{font-family:"Funnel Sans";src:url(./nnbsp.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap;unicode-range:U+202F}
+
+
 
 /* Starter card, desktop: the button gets a column of its own, as wide as
    its label, so it never sits on the last line of the list (it did at

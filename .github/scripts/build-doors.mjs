@@ -58,19 +58,14 @@ function cut(html, re) {
   return [html.replace(re, ""), m[0]];
 }
 
-const ticker = (items) => {
-  const ul = `<ul role="list">${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
-  return `<div class="door-ticker__track">${ul}${ul}</div>`;
-};
-
 function worldSection(key, w) {
   const cols = w.cols
-    .map((c, i) => {
+    .map((c) => {
       const body = c.list
         ? `<ul class="dw-list" role="list">${c.list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${c.after ? `\n              <p class="dw-after t-small">${esc(c.after)}</p>` : ""}`
         : `<p class="dw-p t-body">${c.pHtml}</p>`;
       return `            <div class="dw-col${c.list ? " dw-col--list" : ""}">
-              <h3 class="dw-h"><span class="dw-n" aria-hidden="true">0${i + 1}</span>${esc(c.h)}</h3>
+              <h3 class="dw-h">${esc(c.h)}</h3>
               ${body}
             </div>`;
     })
@@ -79,14 +74,13 @@ function worldSection(key, w) {
     <section id="for-you" class="dw" data-surface="light" data-for="${key}" aria-labelledby="dw-title">
       <div class="container dw-grid">
         <div class="dw-head">
-          <p class="dw-k t-small">${esc(w.kicker)}</p>
           <h2 id="dw-title" class="dw-title t-h2">${esc(w.title)}</h2>
         </div>
         <p class="dw-lead t-lead">${esc(w.lead)}</p>
         <div class="dw-cols">
 ${cols}
         </div>
-        <p class="dw-foot t-small">${w.footHtml} <span aria-hidden="true">→</span></p>
+        <p class="dw-foot t-small">${w.footHtml}</p>
       </div>
     </section>
 
@@ -194,8 +188,9 @@ for (const [key, page] of Object.entries(pages)) {
           ${page.demoFirst ? demo("btn btn--primary") : trial("btn btn--primary")}
           ${page.demoFirst ? trial("hero-link") : demo("hero-link")}
         </div>`);
-  h = swap(h, /(<div class="door">\s*<p class="sr-only">)[^<]*(<\/p>)/, `$1${esc(page.tickerLabel)}$2`);
-  h = swap(h, /<div class="door-ticker__track">[\s\S]*?<\/ul><\/div>/, ticker(page.ticker));
+
+  // The one line that says who the page is for, read by screen readers only.
+  h = swap(h, /(<section id="top"[\s\S]*?<p class="sr-only">)[^<]*(<\/p>\s*<\/section>)/, `$1${esc(page.tickerLabel)}$2`);
 
   // Why: the same argument, in the world's words.
   const w = page.why;

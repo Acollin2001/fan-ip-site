@@ -145,7 +145,6 @@ export const PAGES_FR = {
       "Une app de supporters à votre nom. Les fans publient et gagnent des récompenses, vos sponsors voient la portée. Sport et esport, dès 99 € par mois.",
     ogTitle: "FAN/IP pour le sport · Des supporters qui publient. Des sponsors qui le voient.",
     valueLine: "Dès 99 € par mois. Chaque post, ses vues et sa valeur média, avec un rapport privé pour votre sponsor.",
-    demoFirst: true,
     planNote:
       "Les quêtes sponsor et les pronostics de match arrivent avec Club, les batailles d’équipes et les objectifs communs avec Season. Avec Starter, vous pouvez essayer les missions, les check-ins par QR code, les récompenses et le classement.",
     h1Html: 'Des supporters qui publient.<br><span class="hero-promise__gold">Des sponsors qui le voient.</span>',

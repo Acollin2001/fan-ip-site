@@ -138,7 +138,6 @@ export const PAGES = {
       "A supporters club app under your club’s name. Fans post, earn points and rewards, and your sponsors see the reach. For sport and esports. From €99 a month.",
     ogTitle: "FAN/IP for sport · Supporters who post. Sponsors who see it.",
     valueLine: "From €99 a month. Every post, its views and its media value, with a private report for your sponsor.",
-    demoFirst: true,
     planNote:
       "Sponsor quests and match predictions come with Club, team battles and community goals with Season. On Starter you can try missions, QR check-ins, rewards and the leaderboard.",
     h1Html: 'Supporters who post.<br><span class="hero-promise__gold">Sponsors who see it.</span>',

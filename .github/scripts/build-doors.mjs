@@ -175,6 +175,18 @@ for (const [key, page] of Object.entries(pages)) {
     h = swap(h, new RegExp(`<a href="[^"]*"( lang="${l}" hreflang="[^"]*" data-lang="${l}")`, "g"), `<a href="${href}"$1`);
   }
 
+  // The three phones belong to the home page. A world page keeps the headline
+  // hero: same words, without the picture, its stylesheet or its short list.
+  h = swap(h, /[ \t]*<link rel="stylesheet" href="[^"]*hero-b\.css">\n/, "");
+  h = swap(h, /(<section id="top" class="hero) hero--b("[^>]*>\n)[\s\S]*?(<h1 id="hero-title" class=")hb-title("[\s\S]*?<\/h1>)[\s\S]*?<\/figure>\s*<\/div>\n/,
+    (_, open, attrs, h1, inner) => `${open}${attrs}      ${h1}hero-h1 t-display-xl${inner}
+      <div class="hero-lead-block">
+        <p class="hero-promise"></p>
+        <p class="hero-lead t-lead"></p>
+        <div class="hero-actions"></div>
+      </div>
+`);
+
   // Hero: "Turn fandom into impact." stays big, as the brand line; the
   // world's promise becomes the h1, with its own lead and a trial button.
   h = swap(h, /<h1 id="hero-title" class="([^"]*)"([^>]*)>([\s\S]*?)<\/h1>/, (_, cls, attrs, inner) => `<p id="hero-title" class="${cls}"${attrs}>${inner}</p>`);

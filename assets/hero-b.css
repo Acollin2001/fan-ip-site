@@ -1,6 +1,5 @@
-/* Option B of the home hero (preview only, 6 Dec 2026): texts on the left,
-   a rendered phone with the Aldermoor member app on the right. Loaded only
-   by index-b.html; removed before merge if option A is kept. */
+/* Hero of the home page, English and French: words on the left, the three
+   demo apps on phones on the right (his choice, 29 Dec 2026). */
 .hero.hero--b{display:block;min-block-size:max(100svh,640px);padding:calc(var(--header-h) + 40px) var(--margin) 48px}
 .hero--b .hero-sparks{display:none}
 .hero--b:before{-webkit-mask-image:radial-gradient(ellipse 60% 70% at 0% 0%,rgba(0,0,0,.45) 30%,transparent 100%),radial-gradient(ellipse 40% 45% at 78% 55%,rgba(0,0,0,.6) 20%,transparent 100%);mask-image:radial-gradient(ellipse 60% 70% at 0% 0%,rgba(0,0,0,.45) 30%,transparent 100%),radial-gradient(ellipse 40% 45% at 78% 55%,rgba(0,0,0,.6) 20%,transparent 100%)}
@@ -45,5 +44,14 @@
 }
 @media (min-width: 1280px){
   .hb-visual{align-self:start;block-size:auto}
-  .hb-visual img{max-block-size:none;block-size:calc((max(100svh,640px) - var(--header-h)) * 1.08);inline-size:auto;max-inline-size:none}
+  .hb-visual img{max-block-size:none;block-size:auto;inline-size:min(100%,calc((max(100svh,640px) - var(--header-h)) * .841))}
+}
+/* The headline follows the text column, not the window, so the phones never
+   cover it once the page stops growing (1920px screens and wider). */
+@media (min-width: 1024px){
+  .hb-title{font-size:clamp(3.5rem,min(7.4vw,12.5svh,calc((100vw - 2*var(--margin))*.079)),9.5rem)}
+}
+/* French promise on one line per sentence on phones. */
+@media (max-width: 599px){
+  .hb-promise:lang(fr){font-size:clamp(1.125rem,5.9vw,2rem)}
 }

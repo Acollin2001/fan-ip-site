@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAN/IP : vos fans font parler de votre marque, sans pub</title>
+  <meta name="description" content="Faites parler de votre marque sans budget pub. FAN/IP donne à vos fans une raison de publier, les récompense et vous montre combien de personnes ils touchent.">
+  <!-- Second version, for comparison: kept out of search engines. When it replaces the home page, take this line out and bring over the canonical, hreflang, og: and JSON-LD blocks of index.html. -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://fan-ip.com/v2/fr/">
+  <meta name="theme-color" content="#12110E">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" href="../../assets/FunnelDisplay-6ac179b9.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/FunnelSans-d35c4c8a.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="../assets/crowd.js">
+  <link rel="modulepreload" href="../assets/forms.js">
+  <link rel="modulepreload" href="../assets/vendor/three.module.min.js">
+  <link rel="stylesheet" href="../assets/v2.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="../../assets/analytics.js" defer></script>
+  <script type="module" src="../assets/page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <canvas id="crowd" aria-hidden="true"></canvas>
+  <script type="application/json" id="t">{"board":"VOTRE PUB","figure":"1 860","yourName":"Votre nom","piles":[[["1 200",""],["1 200",""],["3",""]],[["1 200","inchangée"],["700","après la boutique"],["3","inchangé"]],[["0","nouvelle saison"],["700","gardés"],["3","gardé"]]],"seats":["Starter : jusqu’à 150 membres actifs. 150 de ces 1 860 places.","Club : jusqu’à 1 500 membres actifs. 1 500 de ces 1 860 places.","Season : jusqu’à 10 000 membres actifs. Plus de cinq tribunes comme celle-ci.","Legacy : plus de 10 000 membres actifs, dans autant d’espaces qu’il en faut."],"screens":[{"fan":"../../assets/demo-shots/aldermoor-app.jpg","admin":"../../assets/demo-shots/aldermoor-result.jpg"},{"fan":"../../assets/demo-shots/ilsa-morrow-app.jpg","admin":"../../assets/demo-shots/ilsa-morrow-result.jpg"},{"fan":"../../assets/demo-shots/maison-aube-app.jpg","admin":"../../assets/demo-shots/maison-aube-result.jpg"}],"alts":[{"fan":"L’app membre d’Aldermoor Athletic : pronostic du match, carte de membre et classement du club.","admin":"Espace admin du club Aldermoor, Résultats : le rapport du sponsor Weirbank Motors."},{"fan":"L’app fan d’Ilsa Morrow : prochaine date à Lyon, la carte de fan et la tournée.","admin":"Espace admin de l’artiste Ilsa Morrow, Résultats."},{"fan":"L’app membre de Maison Aube : la carte de membre Le Jardin, les paliers et la collection d’hiver.","admin":"Espace admin de la marque Maison Aube, Résultats des 30 derniers jours."}]}</script>
+
+  <header class="top" data-bg="dark">
+    <a class="logo" href="#top" aria-label="FAN/IP, accueil"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="31" height="31" class="m-tile"/><path d="M20 5 12 27" class="m-stroke"/></svg><span>FAN<i>/</i>IP</span></a>
+    <nav class="nav" aria-label="Site"><a href="#how">Comment ça marche</a><a href="../../platform.html">Plateforme</a><a href="../../fr/pricing.html">Tarifs</a></nav>
+    <nav class="lang" aria-label="Langue"><a href="../" lang="en" hreflang="en-GB">EN<span class="sr"> English</span></a><a href="./" lang="fr" hreflang="fr-FR" aria-current="page">FR<span class="sr"> Français</span></a></nav>
+    <a class="btn top-cta" href="../../fr/book-a-demo.html"><span class="long">Réserver une démo</span><span class="short" aria-hidden="true">Démo</span></a>
+    <details class="menu"><summary>Menu</summary><div class="menu-panel"><nav aria-label="Menu"><a href="#how">Comment ça marche</a><a href="../../platform.html">Plateforme</a><a href="../../fr/pricing.html">Tarifs</a></nav><nav class="lang" aria-label="Langue"><a href="../" lang="en" hreflang="en-GB">EN<span class="sr"> English</span></a><a href="./" lang="fr" hreflang="fr-FR" aria-current="page">FR<span class="sr"> Français</span></a></nav></div></details>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero dark" data-bg="dark" aria-labelledby="h-hero">
+      <div class="hero-text">
+        <h1 id="h-hero" lang="en">Turn fandom<br> into <span class="hero-word">impact.</span></h1>
+        <div class="hero-side">
+          <p class="hero-promise">Faites parler de votre marque. Sans budget pub.</p>
+          <p>Vos fans parlent déjà de vous. FAN/IP leur donne une raison de publier, les récompense et vous montre combien de personnes ils ont touchées.</p>
+          <p class="acts"><a class="btn" href="../../fr/book-a-demo.html">Réserver une démo</a><a class="link" href="#try">Voir votre nom dans la tribune</a></p>
+        </div>
+      </div>
+      <div class="hero-slot"><img class="still" data-still="hero" alt=""></div>
+      <p class="hero-note">1 860 personnes, 1 860 cartons : un pour chaque vue du post d’un seul fan. Suivez-les dans la page.</p>
+    </section>
+
+    <section id="why" class="why light" data-bg="light" aria-labelledby="h-why">
+      <div class="split">
+        <div class="col">
+          <div class="step why-step"><h2 id="h-why">La portée payante s’arrête avec le budget.</h2><p>Une pub, c’est une portée que vous louez. Vous payez, elle passe, les gens la voient.</p><div class="slot slot-m"><img class="still" data-still="board" alt=""></div></div>
+          <div class="step why-step"><h3 class="big">Vous arrêtez de payer, les vues s’arrêtent.</h3><div class="slot slot-m"><img class="still" data-still="heap" alt=""></div></div>
+          <div class="step why-step"><h3 class="big">Et puis il y a la portée que vous ne payez pas.</h3><p>Un fan publie, et ses propres abonnés le voient. FAN/IP incite vos fans à le faire plus souvent, les récompense et compte chaque vue.</p>
+            <dl class="acts-list"><div><dt>Publier une photo</dt><dd>Depuis la tribune, la salle, la boutique</dd></div><div><dt>Partager une story</dt><dd>Le match, le drop, le nouveau single</dd></div><div><dt>Vous identifier</dt><dd>Pour que leurs amis vous trouvent</dd></div><div><dt>Inviter un ami</dt><dd>Qui rejoint votre communauté</dd></div></dl><div class="slot slot-m"><img class="still" data-still="rings" alt=""></div></div>
+        </div>
+        <div class="stage why-stage"><img class="still" data-still="rings" alt=""></div>
+      </div>
+    </section>
+
+    <section id="world" class="pin w-pin" aria-labelledby="h-world" data-bg="dark" data-w="sport">
+      <div class="panel w-panel">
+        <div class="w-text">
+          <h2 id="h-world">Où se retrouvent vos fans ?</h2>
+          <div class="tabs w-tabs"><button type="button" aria-pressed="false">Sport</button><button type="button" aria-pressed="false">Artistes et créateurs</button><button type="button" aria-pressed="false">Marques</button></div>
+          <div class="stack"><div class="w-card"><h3>Offrez à vos sponsors plus qu’un logo sur un maillot.</h3><p>Football, basket, hockey sur glace, cyclisme, équipes esport, salles gaming.</p><p><a class="link" href="../../fr/sport.html">Voir la page des clubs et des équipes</a></p></div><div class="w-card"><h3>Faites de chaque concert une semaine de publications.</h3><p>Groupes, DJ, rappeurs, festivals, podcasteurs, youtubeurs.</p><p><a class="link" href="../../fr/artists.html">Voir la page des artistes</a></p></div><div class="w-card"><h3>Faites parler de vous sans budget pub.</h3><p>Beauté, mode, alimentation, café, sportswear, boutiques.</p><p><a class="link" href="../../fr/brands.html">Voir la page des marques</a></p></div></div>
+        </div>
+        <div class="w-slot"><img class="still" data-still="ball" alt=""></div>
+      </div>
+    </section>
+
+    <section id="how" class="how light" data-bg="light" aria-labelledby="h-how">
+      <div class="split flip">
+        <div class="col">
+          <h2 id="h-how" class="how-title">Trois étapes. Vos fans font le reste.</h2>
+          <div class="step how-step"><p class="num" aria-hidden="true">1</p><h3>Donnez-leur une raison.</h3><p>Créez une mission : une photo depuis la tribune, un unboxing, un ami qui vient avec eux. Vous choisissez les points et les récompenses.</p>
+            <p class="mission"><span><b>Publiez votre unboxing</b>Une photo sur votre fil. Identifiez la marque.</span><strong>+50 <small>XP et points</small></strong></p><div class="slot slot-m"><img class="still" data-still="parcel" alt=""></div></div>
+          <div class="step how-step"><p class="num" aria-hidden="true">2</p><h3>Ils publient pour leurs propres abonnés.</h3><p>Les fans partagent depuis leurs propres comptes. Chaque publication leur rapporte de l’XP pour leur niveau dès l’envoi, et des points pour la boutique une fois validée.</p><div class="slot slot-m"><img class="still" data-still="camera" alt=""></div></div>
+        </div>
+        <div class="stage how-stage"><img class="still" data-still="camera" alt=""></div>
+      </div>
+    </section>
+
+    <section id="reach" class="reach gold" data-bg="gold" aria-labelledby="h-reach">
+      <div class="reach-head"><p class="num" aria-hidden="true">3</p><div><h3 id="h-reach">Vous voyez la portée.</h3><p>Chaque publication, les vues qu’elle a obtenues et ce que ces mêmes vues auraient coûté en publicité.</p></div></div>
+      <div class="fig-slot" role="img" aria-label="1 860"><img class="still" data-still="figure" alt=""></div>
+      <p class="reach-foot"><b>vues d’un seul post d’unboxing, vu par ses propres abonnés.</b> Comptez les cartons si vous voulez : il y en a 1 860.</p>
+      <p class="fine">Valeurs indicatives. Chaque marque nomme et règle ses propres missions, niveaux et récompenses. <a class="link" href="../../platform.html">Voir tout ce que les fans peuvent faire</a></p>
+    </section>
+
+    <section id="seasons" class="pin s-pin light" data-bg="light" aria-labelledby="h-seasons">
+      <div class="panel s-panel">
+        <div class="s-text">
+          <h2 id="h-seasons">Un fan, deux saisons.</h2>
+          <p class="s-lead">L’XP de saison fait le classement et repart à zéro à chaque saison. Les points servent à la boutique et ne sont jamais remis à zéro. Le niveau atteint reste acquis.</p>
+          <div class="tabs s-tabs"><button type="button" aria-pressed="false">Saison 1</button><button type="button" aria-pressed="false">À la boutique</button><button type="button" aria-pressed="false">Saison 2</button></div>
+          <div class="stack"><div class="s-card"><h3>Douze posts envoyés et validés.</h3><p>L’XP compte dès l’envoi d’un post. Si vous refusez le post, son XP est retirée et le fan reçoit un message qui explique pourquoi. Les points arrivent une fois le post validé.</p></div><div class="s-card"><h3>500 points dépensés à la boutique.</h3><p>Dépenser ne touche jamais à l’XP : le fan garde sa place au classement.</p></div><div class="s-card"><h3>Une nouvelle saison commence.</h3><p>Tout le monde repart de zéro au classement. Les points restent, le niveau 3 et ses avantages aussi, toute la saison.</p></div></div>
+        </div>
+        <div class="s-viz">
+          <div class="s-slot"><img class="still" data-still="piles0" alt=""></div>
+          <div class="piles" aria-live="polite"><p class="pile"><span>XP de saison</span><b></b><small></small></p><p class="pile"><span>Points</span><b></b><small></small></p><p class="pile"><span>Niveau</span><b></b><small></small></p></div>
+          <p class="fine">Un carton pour deux XP ou deux points. Valeurs indicatives : chaque marque nomme son XP, ses points et ses niveaux à sa façon.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="white-label" class="app" data-bg="dark" data-brand="sport" aria-labelledby="h-app">
+      <div class="app-grid">
+        <div class="app-head">
+          <h2 id="h-app">Leur communauté. Leur univers. Propulsé par FAN/IP.</h2>
+          <p>Votre nom, vos couleurs, vos mots. Les fans voient votre marque, pas la nôtre.</p>
+          <div class="who" role="group" aria-label="L’appli de qui"><button type="button" aria-pressed="false"><b>Aldermoor</b><span>Un club de football</span></button><button type="button" aria-pressed="false"><b>Ilsa Morrow</b><span>Une artiste en tournée</span></button><button type="button" aria-pressed="false"><b>Maison Aube</b><span>Une marque de beauté</span></button></div>
+        </div>
+        <div class="app-slot"><img class="app-still" src="../../assets/demo-shots/aldermoor-app.jpg" alt="" width="390" height="700"></div>
+        <div class="app-info">
+          <div class="tabs side" role="group" aria-label="Quel écran"><button type="button" data-side="fan" aria-pressed="true">Ce que voient les fans</button><button type="button" data-side="admin" aria-pressed="false">Ce que vous voyez</button></div>
+          <div class="app-data" data-i="0" data-side="fan"><p>Le blason, les couleurs et les mots du club. Les membres pronostiquent le score, ont leur carte et grimpent au classement du club.</p><p><a class="btn" href="../../demo/aldermoor/">Ouvrir la démo du club</a></p></div><div class="app-data" data-i="0" data-side="admin" hidden><dl><div><dt>Vues des publications des fans</dt><dd>2,9 M</dd></div><div><dt>Membres qui ont participé</dt><dd>1 859</dd></div><div><dt>Portée potentielle, abonnés des comptes qui ont publié</dt><dd><small>Bientôt</small> 5,63 M</dd></div><div><dt>Nouveaux membres venus par le sponsor</dt><dd>288</dd></div></dl><p class="sum">2,9 M vues × 7 € les 1 000 = <b>20 300 €</b> de valeur média</p><p>Pour son sponsor Weirbank Motors, cette saison. Le sponsor reçoit ce rapport par un lien privé.</p><p><a class="btn" href="../../demo/aldermoor/">Ouvrir la démo du club</a></p></div><div class="app-data" data-i="1" data-side="fan" hidden><p>La prochaine date de la tournée, une carte de fan et des récompenses nommées par l’artiste, aux couleurs de la tournée.</p><p><a class="btn" href="../../demo/ilsa-morrow/">Ouvrir la démo de l’artiste</a></p></div><div class="app-data" data-i="1" data-side="admin" hidden><dl><div><dt>Vues des publications des fans</dt><dd>4,19 M</dd></div><div><dt>Publications des fans</dt><dd>3 530</dd></div><div><dt>Portée potentielle, abonnés des comptes qui ont publié</dt><dd><small>Bientôt</small> 6,56 M</dd></div><div><dt>Nouveaux membres venus des publications des fans</dt><dd>340</dd></div></dl><p class="sum">4,19 M vues × 5 € les 1 000 = <b>20 950 €</b> de valeur média</p><p>Concert par concert et mission par mission, pour savoir quelle idée relancer à la prochaine date.</p><p><a class="btn" href="../../demo/ilsa-morrow/">Ouvrir la démo de l’artiste</a></p></div><div class="app-data" data-i="2" data-side="fan" hidden><p>Une carte de membre appelée Le Jardin, ses propres paliers et la collection d’hiver, dans la police de la marque.</p><p><a class="btn" href="../../demo/maison-aube/">Ouvrir la démo de la marque</a></p></div><div class="app-data" data-i="2" data-side="admin" hidden><dl><div><dt>Vues des publications des fans</dt><dd>2,07 M</dd></div><div><dt>Publications des membres</dt><dd>1 800</dd></div><div><dt>Portée potentielle, abonnés des comptes qui ont publié</dt><dd><small>Bientôt</small> 3,62 M</dd></div><div><dt>Nouveaux membres venus des publications</dt><dd>406</dd></div></dl><p class="sum">2,07 M vues × 8 € les 1 000 = <b>16 560 €</b> de valeur média</p><p>Les 30 derniers jours. Ce que ces vues auraient coûté en publicité, mission par mission.</p><p><a class="btn" href="../../demo/maison-aube/">Ouvrir la démo de la marque</a></p></div>
+        </div>
+      </div>
+      <p class="fine">Noms fictifs, chiffres indicatifs. Les trois démos tournent sur Season, la formule que nous recommandons ; quelques écrans des démos montrent des fonctions prévues dans <a class="link" href="../../whats-new.html">notre feuille de route</a>. La valeur média correspond à ce que les mêmes vues coûteraient en publicité, au prix habituel des 1 000 vues dans la niche (7 € pour le sport, 5 € pour la musique, 8 € pour les marques). Vous fixez votre propre tarif. <a class="link" href="../../reach-calculator.html">Calculez vos chiffres</a> <a class="link" href="../../sample-report.html">Voir un exemple de rapport sponsor</a></p>
+    </section>
+
+    <section id="pricing" class="pricing dark" data-bg="dark" aria-labelledby="h-pricing">
+      <div class="price-head"><h2 id="h-pricing">Payez pour la communauté qui participe.</h2><p>Starter pour une petite communauté qui tourne toute seule, puis trois formules facturées au mois, avec un engagement de 12 mois. Nous comptons les membres actifs : les personnes qui ont envoyé une mission ces 90 derniers jours, pas les inscrits dormants.</p></div>
+      <div class="plan-slot"><img class="still" data-still="plans" alt=""></div>
+      <p id="seat-line" aria-live="polite"></p>
+      <div class="plans"><article class="plan"><h3>Starter</h3><p class="price"><b>99 €</b> / mois, ou 990 € / an</p><p class="setup">Sans frais de mise en place, sans engagement, essai gratuit de 7 jours</p><p class="for">Pour une petite communauté qui tourne toute seule. Inscrivez-vous en ligne et configurez tout vous-même.</p><ul><li>Jusqu’à 150 membres actifs, puis une liste d’attente</li><li>Missions, récompenses et un classement par XP de saison</li><li>Vos couleurs, vos polices et votre logo, sur un sous-domaine FAN/IP</li><li>Guide en ligne et e-mails pour la mise en route ; support humain à partir de Club</li></ul><a class="btn" href="https://app.fan-ip.com/start" aria-label="Commencer mon essai gratuit, Starter">Commencer mon essai gratuit</a></article><article class="plan"><h3>Club</h3><p class="price"><b>490 €</b> / mois</p><p class="setup">Mise en place 1 250 € : votre espace, votre domaine et votre marque configurés avec vous</p><p class="for">Pour une marque qui lance sa première communauté.</p><ul><li>Jusqu’à 1 500 membres actifs</li><li>3 accès pour l’équipe, avec rôles admin et modérateur</li><li>Votre propre sous-domaine ou domaine</li></ul><a class="btn" href="../../fr/book-a-demo.html" aria-label="Réserver une démo, Club">Réserver une démo</a></article><article class="plan on"><h3>Season <small>Recommandée</small></h3><p class="price"><b>1 290 €</b> / mois</p><p class="setup">Mise en place 2 500 € : un atelier de conception, votre première saison montée par FAN/IP et votre équipe formée</p><p class="for">Pour les marques, clubs et festivals qui ont une vraie base de fans.</p><ul><li>Jusqu’à 10 000 membres actifs</li><li>Objectifs collectifs et batailles d’équipes</li><li>Mise en place de votre boutique et de votre outil d’e-mailing, faite avec vous : codes de récompense et listes de membres prêts pour Shopify ou Klaviyo</li><li>Un bilan chaque trimestre, avec votre rapport de valeur média</li></ul><a class="btn" href="../../fr/book-a-demo.html" aria-label="Réserver une démo, Season">Réserver une démo</a></article><article class="plan"><h3>Legacy</h3><p class="price"><b><small>Dès</small> 2 900 €</b> / mois</p><p class="setup">Mise en place dès 5 000 €, chaque espace sur devis</p><p class="for">L’offre des groupes : plusieurs marques, clubs, sections ou pays sous un même contrat, avec un seul interlocuteur.</p><ul><li>Plus de 10 000 membres actifs</li><li>Chaque marque, club ou pays a son propre espace, chiffré sur devis</li><li>Une interface membre dessinée pour votre marque</li><li>Un interlocuteur dédié et un bilan mensuel des résultats</li></ul><a class="btn" href="../../fr/book-a-demo.html" aria-label="Réserver une démo, Legacy">Réserver une démo</a></article></div>
+      <div class="which"><h3>Quelle formule choisir ?</h3>
+        <dl><div><dt>Clubs et équipes</dt><dd>La plupart commencent avec Club ; Season quand plusieurs sponsors mènent des quêtes toute la saison.</dd></div><div><dt>Artistes et créateurs</dt><dd>Club pour une première tournée, Season dès que plus de 1 500 fans sont actifs (un post dans les 90 derniers jours).</dd></div><div><dt>Marques</dt><dd>Club pour lancer votre communauté, Season dès qu’elle dépasse 1 500 membres actifs.</dd></div><div><dt>Groupes</dt><dd>Plusieurs marques, clubs, sections ou pays passent sur Legacy, un seul contrat, chaque espace sur devis.</dd></div></dl></div>
+      <p class="fine">Fonctionne avec votre boutique en ligne et votre outil d’e-mailing, comme Shopify ou Klaviyo : les codes de récompense s’exportent en tableur, et les listes de membres aussi à partir de Club, sans rien à installer. <a class="link" href="../../faq.html#integrations">Comment ça marche</a> Prix en euros, TVA non applicable (§ 19 UStG). <a class="link" href="../../fr/pricing.html">Comparer les formules</a></p>
+    </section>
+
+    <section id="try" class="try gold" data-bg="gold" aria-labelledby="h-try">
+      <div class="try-head">
+        <div><h2 id="h-try">Voyez ce que ça donne à votre nom.</h2><p>Écrivez-le : la tribune l’affiche. Ouvrez ensuite votre propre fan club en Starter, gratuit pendant 7 jours. Rien n’est créé tant que vous n’avez pas terminé.</p></div>
+        <form id="name-form" action="https://app.fan-ip.com/start" method="get"><label for="your-name">Le nom de votre marque, club ou artiste</label><div><input id="your-name" name="name" type="text" maxlength="80" autocomplete="organization" spellcheck="false"><button class="btn" type="submit">Commencer mon essai gratuit</button></div></form>
+      </div>
+      <div class="name-slot"><img class="still" data-still="name" alt=""></div>
+    </section>
+
+    <section id="closing" class="closing dark" data-bg="dark" aria-labelledby="h-end">
+      <div><h2 id="h-end">Construisez une communauté dont on a envie de faire partie.</h2><p class="acts"><a class="btn" href="../../fr/book-a-demo.html">Réserver une démo</a></p></div>
+      <div class="end-slot"><img class="still" data-still="mark" alt=""></div>
+    </section>
+  </main>
+
+  <footer class="foot dark">
+    <div class="foot-brand"><a class="logo" href="#top" aria-label="FAN/IP, accueil"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="31" height="31" class="m-tile"/><path d="M20 5 12 27" class="m-stroke"/></svg><span>FAN<i>/</i>IP</span></a><p>FAN/IP fait parler des marques par leurs propres fans.</p></div>
+    <nav aria-label="Le produit"><h2>Le produit</h2><a href="#why">Pourquoi FAN/IP</a><a href="#how">Comment ça marche</a><a href="#white-label">Marque blanche</a><a href="../../platform.html">Plateforme</a><a href="../../fr/pricing.html">Tarifs</a><a href="../../whats-new.html">Nouveautés</a></nav><nav aria-label="Conçu pour"><h2>Conçu pour</h2><a href="../../fr/brands.html">Marques</a><a href="../../fr/sport.html">Sport et esport</a><a href="../../fr/artists.html">Artistes et créateurs</a></nav><nav aria-label="Comprendre"><h2>Comprendre</h2><a href="../../approach.html">Approche</a><a href="../../compare.html">Comparer</a><a href="../../reach-calculator.html">Calculateur de portée</a><a href="../../glossary.html">Glossaire</a><a href="../../faq.html">FAQ</a></nav><nav aria-label="FAN/IP"><h2>FAN/IP</h2><a href="../../about.html">À propos</a><a href="../../fr/book-a-demo.html">Réserver une démo</a><a href="../../fr/contact.html">Contact</a></nav>
+    <p class="foot-legal"><span>© 2026 FAN/IP</span><a href="../../legal.html">Mentions légales</a><a href="../../privacy.html">Confidentialité</a><a href="../../data-deletion.html">Suppression des données</a><a href="../../terms.html">Conditions d’utilisation</a><a href="../../security.html">Sécurité</a></p>
+  </footer>
+</body>
+</html>

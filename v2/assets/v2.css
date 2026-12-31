@@ -35,7 +35,8 @@ a{color:inherit}
 .no-gl .stage{display:none}.no-gl .slot-m{display:block;height:min(84vw,46vh)}.no-gl .why .split,.no-gl .how .split{grid-template-columns:minmax(0,1fr)}.no-gl .flip .col{order:0}
 
 /* header */
-.top{position:fixed;inset:0 0 auto;z-index:5;height:var(--h);display:flex;align-items:center;gap:28px;padding-inline:var(--m);background:var(--ink);color:var(--paper);transition:background-color .35s}
+/* opacity .999: under an opaque header Chrome skips the hidden strip of the canvas, but on the wrong edge (its picture is stored upside down), and the bottom of the crowd went missing */
+.top{position:fixed;inset:0 0 auto;z-index:5;opacity:.999;height:var(--h);display:flex;align-items:center;gap:28px;padding-inline:var(--m);background:var(--ink);color:var(--paper);transition:background-color .35s}
 .top[data-bg=light],.top[data-bg=gold]{color:var(--ink)}
 .logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:600 1.25rem/1 var(--display);letter-spacing:-.02em;text-decoration:none}.logo i{font-style:normal;font-weight:400;padding-inline:.06em}
 .m-tile{fill:var(--ink);stroke:#5b564a}.m-stroke{fill:none;stroke:var(--gold);stroke-width:3}
@@ -141,6 +142,9 @@ h1{font-size:clamp(3.2rem,8.1vw,9rem);line-height:.92;letter-spacing:-.045em}
 .foot-legal{grid-column:1/-1;max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;border-top:1px solid var(--line);padding-top:14px;font-size:.9375rem;color:var(--mut)}.foot-legal span{margin-right:auto}
 
 @media (max-width:1199px){.plans{grid-template-columns:1fr 1fr}.plan:nth-child(odd){border-left:0}.plan:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:1199px){
+  .try form div{display:grid;gap:10px}.try input{border-right:2px solid var(--ink);border-radius:2px;font-size:1.25rem}.try .btn{border-radius:2px;min-height:56px}
+}
 @media (max-width:899px){
   :root{--h:60px}
   .nav,.top>.lang{display:none}.top{gap:14px}.top-cta{margin-left:auto}.menu{display:block}
@@ -164,7 +168,6 @@ h1{font-size:clamp(3.2rem,8.1vw,9rem);line-height:.92;letter-spacing:-.045em}
 @media (min-width:600px) and (max-width:899px){.app-grid{grid-template-columns:1fr 1fr}.app-head{grid-column:1/-1}.app-slot{height:min(96vw,80svh)}}
 @media (max-width:599px){
   .plans{grid-template-columns:1fr}.plan{border-left:0;padding-inline:16px}.plan+.plan{border-top:1px solid var(--line)}
-  .try form div{display:grid;gap:10px}.try input{border-right:2px solid var(--ink);border-radius:2px;font-size:1.25rem}.try .btn{border-radius:2px;min-height:56px}
   .acts-list div{display:block}
 }
 @media (max-width:419px){:lang(fr) .long{display:none}:lang(fr) .short{display:inline}}

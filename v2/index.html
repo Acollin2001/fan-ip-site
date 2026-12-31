@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAN/IP: get your brand talked about by your fans, without ads</title>
+  <meta name="description" content="Get your brand talked about without an ad budget. FAN/IP gives your fans a reason to post about you, rewards them for it and shows you how many people they reached.">
+  <!-- Second version, for comparison: kept out of search engines. When it replaces the home page, take this line out and bring over the canonical, hreflang, og: and JSON-LD blocks of index.html. -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://fan-ip.com/v2/">
+  <meta name="theme-color" content="#12110E">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../assets/FunnelDisplay-6ac179b9.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/FunnelSans-d35c4c8a.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="assets/crowd.js">
+  <link rel="modulepreload" href="assets/forms.js">
+  <link rel="modulepreload" href="assets/vendor/three.module.min.js">
+  <link rel="stylesheet" href="assets/v2.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="../assets/analytics.js" defer></script>
+  <script type="module" src="assets/page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="crowd" aria-hidden="true"></canvas>
+  <script type="application/json" id="t">{"board":"YOUR AD","figure":"1,860","yourName":"Your name","piles":[[["1,200",""],["1,200",""],["3",""]],[["1,200","unchanged"],["700","after the shop"],["3","unchanged"]],[["0","new season"],["700","kept"],["3","kept"]]],"seats":["Starter: up to 150 active members. 150 of these 1,860 seats.","Club: up to 1,500 active members. 1,500 of these 1,860 seats.","Season: up to 10,000 active members. More than five stands like this one.","Legacy: more than 10,000 active members, in as many spaces as you need."],"screens":[{"fan":"../assets/demo-shots/aldermoor-app.jpg","admin":"../assets/demo-shots/aldermoor-result.jpg"},{"fan":"../assets/demo-shots/ilsa-morrow-app.jpg","admin":"../assets/demo-shots/ilsa-morrow-result.jpg"},{"fan":"../assets/demo-shots/maison-aube-app.jpg","admin":"../assets/demo-shots/maison-aube-result.jpg"}],"alts":[{"fan":"Aldermoor Athletic member app: matchday prediction, member card and the club table.","admin":"Aldermoor club admin, Results: the Weirbank Motors sponsor report."},{"fan":"Ilsa Morrow fan app: next stop Lyon, the fan pass and the tour.","admin":"Ilsa Morrow artist admin, Results."},{"fan":"Maison Aube member app: the Le Jardin member card, tiers and the winter collection.","admin":"Maison Aube brand admin, Results for the last 30 days."}]}</script>
+
+  <header class="top" data-bg="dark">
+    <a class="logo" href="#top" aria-label="FAN/IP, home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="31" height="31" class="m-tile"/><path d="M20 5 12 27" class="m-stroke"/></svg><span>FAN<i>/</i>IP</span></a>
+    <nav class="nav" aria-label="Site"><a href="#how">How it works</a><a href="../platform.html">Platform</a><a href="../pricing.html">Pricing</a></nav>
+    <nav class="lang" aria-label="Language"><a href="./" lang="en" hreflang="en-GB" aria-current="page">EN<span class="sr"> English</span></a><a href="fr/" lang="fr" hreflang="fr-FR">FR<span class="sr"> Français</span></a></nav>
+    <a class="btn top-cta" href="../book-a-demo.html">Book a demo</a>
+    <details class="menu"><summary>Menu</summary><div class="menu-panel"><nav aria-label="Menu"><a href="#how">How it works</a><a href="../platform.html">Platform</a><a href="../pricing.html">Pricing</a></nav><nav class="lang" aria-label="Language"><a href="./" lang="en" hreflang="en-GB" aria-current="page">EN<span class="sr"> English</span></a><a href="fr/" lang="fr" hreflang="fr-FR">FR<span class="sr"> Français</span></a></nav></div></details>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero dark" data-bg="dark" aria-labelledby="h-hero">
+      <div class="hero-text">
+        <h1 id="h-hero" lang="en">Turn fandom<br> into <span class="hero-word">impact.</span></h1>
+        <div class="hero-side">
+          <p class="hero-promise">Get your brand talked about. Without an ad budget.</p>
+          <p>Your fans already talk about you. FAN/IP gives them a reason to post, rewards them for it and shows you how many people they reached.</p>
+          <p class="acts"><a class="btn" href="../book-a-demo.html">Book a demo</a><a class="link" href="#try">See your name in the crowd</a></p>
+        </div>
+      </div>
+      <div class="hero-slot"><img class="still" data-still="hero" alt=""></div>
+      <p class="hero-note">1,860 people, 1,860 cards: one for each view of a single fan’s post. Follow them down the page.</p>
+    </section>
+
+    <section id="why" class="why light" data-bg="light" aria-labelledby="h-why">
+      <div class="split">
+        <div class="col">
+          <div class="step why-step"><h2 id="h-why">Paid reach stops when the budget does.</h2><p>An ad is reach you rent. You pay, it runs, people see it.</p><div class="slot slot-m"><img class="still" data-still="board" alt=""></div></div>
+          <div class="step why-step"><h3 class="big">Stop paying, and the views stop.</h3><div class="slot slot-m"><img class="still" data-still="heap" alt=""></div></div>
+          <div class="step why-step"><h3 class="big">Then there is reach you don’t pay for.</h3><p>One fan posts, and their own followers see it. FAN/IP gets your fans to do it more, rewards them and counts every view.</p>
+            <dl class="acts-list"><div><dt>Post a photo</dt><dd>From the stands, the show, the shop</dd></div><div><dt>Share a story</dt><dd>The match, the drop, the new single</dd></div><div><dt>Tag you</dt><dd>So their friends find you</dd></div><div><dt>Invite a friend</dt><dd>Who joins your community</dd></div></dl><div class="slot slot-m"><img class="still" data-still="rings" alt=""></div></div>
+        </div>
+        <div class="stage why-stage"><img class="still" data-still="rings" alt=""></div>
+      </div>
+    </section>
+
+    <section id="world" class="pin w-pin" aria-labelledby="h-world" data-bg="dark" data-w="sport">
+      <div class="panel w-panel">
+        <div class="w-text">
+          <h2 id="h-world">Where do your fans gather?</h2>
+          <div class="tabs w-tabs"><button type="button" aria-pressed="false">Sport</button><button type="button" aria-pressed="false">Artists and creators</button><button type="button" aria-pressed="false">Brands</button></div>
+          <div class="stack"><div class="w-card"><h3>Give your sponsors more than a logo on a shirt.</h3><p>Football, basketball, ice hockey, cycling, esports teams, gaming venues.</p><p><a class="link" href="../sport.html">Read the page for clubs and teams</a></p></div><div class="w-card"><h3>Turn every show into a week of posts.</h3><p>Bands, DJs, rappers, festivals, podcasters, YouTubers.</p><p><a class="link" href="../artists.html">Read the page for artists</a></p></div><div class="w-card"><h3>Get talked about without an ad budget.</h3><p>Beauty, fashion, food, coffee, sportswear, shops.</p><p><a class="link" href="../brands.html">Read the page for brands</a></p></div></div>
+        </div>
+        <div class="w-slot"><img class="still" data-still="ball" alt=""></div>
+      </div>
+    </section>
+
+    <section id="how" class="how light" data-bg="light" aria-labelledby="h-how">
+      <div class="split flip">
+        <div class="col">
+          <h2 id="h-how" class="how-title">Three steps. Your fans do the rest.</h2>
+          <div class="step how-step"><p class="num" aria-hidden="true">1</p><h3>Give them a reason.</h3><p>Set a mission: a photo from the stands, an unboxing, a friend brought along. You choose the points and the rewards.</p>
+            <p class="mission"><span><b>Post your unboxing</b>One photo on your feed. Tag the brand.</span><strong>+50 <small>XP and points</small></strong></p><div class="slot slot-m"><img class="still" data-still="parcel" alt=""></div></div>
+          <div class="step how-step"><p class="num" aria-hidden="true">2</p><h3>They post to their own followers.</h3><p>Fans share from their own accounts. Each post earns them XP for their level as soon as they send it, and points for the shop once you approve it.</p><div class="slot slot-m"><img class="still" data-still="camera" alt=""></div></div>
+        </div>
+        <div class="stage how-stage"><img class="still" data-still="camera" alt=""></div>
+      </div>
+    </section>
+
+    <section id="reach" class="reach gold" data-bg="gold" aria-labelledby="h-reach">
+      <div class="reach-head"><p class="num" aria-hidden="true">3</p><div><h3 id="h-reach">You see the reach.</h3><p>Every post, the views it earned and what the same views would have cost as ads.</p></div></div>
+      <div class="fig-slot" role="img" aria-label="1,860"><img class="still" data-still="figure" alt=""></div>
+      <p class="reach-foot"><b>views of one unboxing post, seen by her own followers.</b> Count the cards if you like: there are 1,860.</p>
+      <p class="fine">Illustrative values. Every brand names and sets its own missions, levels and rewards. <a class="link" href="../platform.html">See everything fans can do</a></p>
+    </section>
+
+    <section id="seasons" class="pin s-pin light" data-bg="light" aria-labelledby="h-seasons">
+      <div class="panel s-panel">
+        <div class="s-text">
+          <h2 id="h-seasons">One fan, two seasons.</h2>
+          <p class="s-lead">Season XP decides the ranking and starts again each season. Points are for the shop and never reset. The level a fan reaches stays with them.</p>
+          <div class="tabs s-tabs"><button type="button" aria-pressed="false">Season 1</button><button type="button" aria-pressed="false">At the shop</button><button type="button" aria-pressed="false">Season 2</button></div>
+          <div class="stack"><div class="s-card"><h3>Twelve posts sent and approved.</h3><p>XP counts as soon as a post is sent. If you turn the post down, its XP comes off and the fan is told why. Points arrive once you approve it.</p></div><div class="s-card"><h3>500 points spent in the shop.</h3><p>Spending never touches XP, so the fan keeps their place in the ranking.</p></div><div class="s-card"><h3>A new season begins.</h3><p>Everyone starts the ranking from zero. Points stay, and so do level 3 and its perks, all season.</p></div></div>
+        </div>
+        <div class="s-viz">
+          <div class="s-slot"><img class="still" data-still="piles0" alt=""></div>
+          <div class="piles" aria-live="polite"><p class="pile"><span>Season XP</span><b></b><small></small></p><p class="pile"><span>Points</span><b></b><small></small></p><p class="pile"><span>Level</span><b></b><small></small></p></div>
+          <p class="fine">One card for every two XP or points. Illustrative values: each brand names its XP, points and levels its own way.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="white-label" class="app" data-bg="dark" data-brand="sport" aria-labelledby="h-app">
+      <div class="app-grid">
+        <div class="app-head">
+          <h2 id="h-app">Their community. Their world. Powered by FAN/IP.</h2>
+          <p>Your name, your colours, your words. Fans see your brand, not ours.</p>
+          <div class="who" role="group" aria-label="Whose app"><button type="button" aria-pressed="false"><b>Aldermoor</b><span>A football club</span></button><button type="button" aria-pressed="false"><b>Ilsa Morrow</b><span>An artist on tour</span></button><button type="button" aria-pressed="false"><b>Maison Aube</b><span>A beauty brand</span></button></div>
+        </div>
+        <div class="app-slot"><img class="app-still" src="../assets/demo-shots/aldermoor-app.jpg" alt="" width="390" height="700"></div>
+        <div class="app-info">
+          <div class="tabs side" role="group" aria-label="Which screen"><button type="button" data-side="fan" aria-pressed="true">What fans see</button><button type="button" data-side="admin" aria-pressed="false">What you see</button></div>
+          <div class="app-data" data-i="0" data-side="fan"><p>The club’s crest, colours and words. Members predict the score, carry their card and climb the club table.</p><p><a class="btn" href="../demo/aldermoor/">Open the club demo</a></p></div><div class="app-data" data-i="0" data-side="admin" hidden><dl><div><dt>Views of fans’ posts</dt><dd>2.9M</dd></div><div><dt>Members who took part</dt><dd>1,859</dd></div><div><dt>Potential reach, followers of the accounts that posted</dt><dd><small>Soon</small> 5.63M</dd></div><div><dt>New members through the sponsor</dt><dd>288</dd></div></dl><p class="sum">2.9M views × €7 per 1,000 = <b>€20,300</b> media value</p><p>For its sponsor Weirbank Motors, this season. The sponsor gets this report through a private link.</p><p><a class="btn" href="../demo/aldermoor/">Open the club demo</a></p></div><div class="app-data" data-i="1" data-side="fan" hidden><p>The next stop on the tour, a fan pass and rewards named by the artist, in the tour’s own colours.</p><p><a class="btn" href="../demo/ilsa-morrow/">Open the artist demo</a></p></div><div class="app-data" data-i="1" data-side="admin" hidden><dl><div><dt>Views of fans’ posts</dt><dd>4.19M</dd></div><div><dt>Fans’ posts</dt><dd>3,530</dd></div><div><dt>Potential reach, followers of the accounts that posted</dt><dd><small>Soon</small> 6.56M</dd></div><div><dt>New members from fans’ posts</dt><dd>340</dd></div></dl><p class="sum">4.19M views × €5 per 1,000 = <b>€20,950</b> media value</p><p>Show by show and mission by mission, so you know which idea to run again on the next date.</p><p><a class="btn" href="../demo/ilsa-morrow/">Open the artist demo</a></p></div><div class="app-data" data-i="2" data-side="fan" hidden><p>A member card called Le Jardin, its own tiers and the winter collection, in the brand’s typeface.</p><p><a class="btn" href="../demo/maison-aube/">Open the brand demo</a></p></div><div class="app-data" data-i="2" data-side="admin" hidden><dl><div><dt>Views of fans’ posts</dt><dd>2.07M</dd></div><div><dt>Members’ posts</dt><dd>1,800</dd></div><div><dt>Potential reach, followers of the accounts that posted</dt><dd><small>Soon</small> 3.62M</dd></div><div><dt>New members from posts</dt><dd>406</dd></div></dl><p class="sum">2.07M views × €8 per 1,000 = <b>€16,560</b> media value</p><p>Last 30 days. What the same views would have cost as ads, mission by mission.</p><p><a class="btn" href="../demo/maison-aube/">Open the brand demo</a></p></div>
+        </div>
+      </div>
+      <p class="fine">Fictional names, illustrative figures. The three demos run on Season, our recommended plan; a few demo screens show features on <a class="link" href="../whats-new.html">our roadmap</a>. Media value is what the same views would cost as ads, at a typical price per 1,000 views for the niche (€7 sport, €5 music, €8 brands). You set your own. <a class="link" href="../reach-calculator.html">Work out your numbers</a> <a class="link" href="../sample-report.html">See a sample sponsor report</a></p>
+    </section>
+
+    <section id="pricing" class="pricing dark" data-bg="dark" aria-labelledby="h-pricing">
+      <div class="price-head"><h2 id="h-pricing">Pay for the community that shows up.</h2><p>Starter for a small community that runs on its own, then three plans billed monthly on a 12-month term. We count active members: people who sent a mission in the last 90 days, not dormant sign-ups.</p></div>
+      <div class="plan-slot"><img class="still" data-still="plans" alt=""></div>
+      <p id="seat-line" aria-live="polite"></p>
+      <div class="plans"><article class="plan"><h3>Starter</h3><p class="price"><b>€99</b> / month, or €990 / year</p><p class="setup">No set-up fee, no commitment, 7-day free trial</p><p class="for">For a small community that runs on its own. Sign up online and set it up yourself.</p><ul><li>Up to 150 active members, then a waiting list</li><li>Missions, rewards and a leaderboard ranked by season XP</li><li>Your colours, fonts and logo, on a FAN/IP subdomain</li><li>Online guide and set-up emails; human support from Club</li></ul><a class="btn" href="https://app.fan-ip.com/start" aria-label="Start my free trial, Starter">Start my free trial</a></article><article class="plan"><h3>Club</h3><p class="price"><b>€490</b> / month</p><p class="setup">Set-up €1,250: your space, domain and brand configured with you</p><p class="for">For a brand launching its first community.</p><ul><li>Up to 1,500 active members</li><li>3 team seats, with admin and moderator roles</li><li>Your own subdomain or domain</li></ul><a class="btn" href="../book-a-demo.html" aria-label="Book a demo, Club">Book a demo</a></article><article class="plan on"><h3>Season <small>Recommended</small></h3><p class="price"><b>€1,290</b> / month</p><p class="setup">Set-up €2,500: a design workshop, your first season built by FAN/IP and your team trained</p><p class="for">For brands, clubs and festivals with a real fan base.</p><ul><li>Up to 10,000 active members</li><li>Community goals and team battles</li><li>Shop and email tool set-up, done with you: reward codes and member lists ready for Shopify or Klaviyo</li><li>A review every quarter, with your media value report</li></ul><a class="btn" href="../book-a-demo.html" aria-label="Book a demo, Season">Book a demo</a></article><article class="plan"><h3>Legacy</h3><p class="price"><b><small>From</small> €2,900</b> / month</p><p class="setup">Set-up from €5,000, each space on quote</p><p class="for">The group offer: several brands, clubs, sections or countries on one contract, with one contact.</p><ul><li>More than 10,000 active members</li><li>Each brand, club or country is its own space, priced on quote</li><li>A member layout designed for your brand</li><li>A named contact and a monthly results review</li></ul><a class="btn" href="../book-a-demo.html" aria-label="Book a demo, Legacy">Book a demo</a></article></div>
+      <div class="which"><h3>Which plan?</h3>
+        <dl><div><dt>Clubs and teams</dt><dd>Most start on Club; Season once several sponsors run quests all season.</dd></div><div><dt>Artists and creators</dt><dd>Club for a first tour, Season once more than 1,500 fans are active (a post in the last 90 days).</dd></div><div><dt>Brands</dt><dd>Club to launch your community, Season once it passes 1,500 active members.</dd></div><div><dt>Groups</dt><dd>Several brands, clubs, sections or countries go on Legacy, one contract, each space on quote.</dd></div></dl></div>
+      <p class="fine">Works alongside your online shop and email tool, like Shopify or Klaviyo: reward codes export as spreadsheets, and member lists too from Club, with nothing to install. <a class="link" href="../faq.html#integrations">How it works</a> Prices in euros, with no VAT charged (§ 19 UStG). <a class="link" href="../pricing.html">Compare the plans</a></p>
+    </section>
+
+    <section id="try" class="try gold" data-bg="gold" aria-labelledby="h-try">
+      <div class="try-head">
+        <div><h2 id="h-try">Now see it with your name.</h2><p>Type it: the crowd writes it. Then open your own fan club in Starter, free for 7 days. Nothing is created until you finish.</p></div>
+        <form id="name-form" action="https://app.fan-ip.com/start" method="get"><label for="your-name">Your brand, club or artist name</label><div><input id="your-name" name="name" type="text" maxlength="80" autocomplete="organization" spellcheck="false"><button class="btn" type="submit">Start my free trial</button></div></form>
+      </div>
+      <div class="name-slot"><img class="still" data-still="name" alt=""></div>
+    </section>
+
+    <section id="closing" class="closing dark" data-bg="dark" aria-labelledby="h-end">
+      <div><h2 id="h-end">Build a community people want to be part of.</h2><p class="acts"><a class="btn" href="../book-a-demo.html">Book a demo</a></p></div>
+      <div class="end-slot"><img class="still" data-still="mark" alt=""></div>
+    </section>
+  </main>
+
+  <footer class="foot dark">
+    <div class="foot-brand"><a class="logo" href="#top" aria-label="FAN/IP, home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="31" height="31" class="m-tile"/><path d="M20 5 12 27" class="m-stroke"/></svg><span>FAN<i>/</i>IP</span></a><p>FAN/IP gets brands talked about by their own fans.</p></div>
+    <nav aria-label="The product"><h2>The product</h2><a href="#why">Why FAN/IP</a><a href="#how">How it works</a><a href="#white-label">White-label</a><a href="../platform.html">Platform</a><a href="../pricing.html">Pricing</a><a href="../whats-new.html">What’s new</a></nav><nav aria-label="Built for"><h2>Built for</h2><a href="../brands.html">Brands</a><a href="../sport.html">Sport and esports</a><a href="../artists.html">Artists and creators</a></nav><nav aria-label="Learn"><h2>Learn</h2><a href="../approach.html">Approach</a><a href="../compare.html">Compare</a><a href="../reach-calculator.html">Reach calculator</a><a href="../glossary.html">Glossary</a><a href="../faq.html">FAQ</a></nav><nav aria-label="FAN/IP"><h2>FAN/IP</h2><a href="../about.html">About</a><a href="../book-a-demo.html">Book a demo</a><a href="../contact.html">Contact</a></nav>
+    <p class="foot-legal"><span>© 2026 FAN/IP</span><a href="../legal.html">Imprint</a><a href="../privacy.html">Privacy</a><a href="../data-deletion.html">Data deletion</a><a href="../terms.html">Terms</a><a href="../security.html">Security</a></p>
+  </footer>
+</body>
+</html>

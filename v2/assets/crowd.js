@@ -76,13 +76,13 @@ export function createCrowd(canvas, { small }) {
     s.lineTo(-w / 2 + r, h / 2); s.absarc(-w / 2 + r, h / 2 - r, r, Math.PI / 2, Math.PI); s.lineTo(-w / 2, -h / 2 + r); s.absarc(-w / 2 + r, -h / 2 + r, r, Math.PI, Math.PI * 1.5);
     const g = new THREE.ShapeGeometry(s, 8), p = g.attributes.position, uv = g.attributes.uv;
     for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / w + 0.5, p.getY(i) / h + 0.5);
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, color: 0xffffff })); m.visible = false; m.matrixAutoUpdate = false;
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, color: 0xffffff, map: new THREE.Texture() })); m.visible = false; m.matrixAutoUpdate = false;
     const b = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x15130f, side: THREE.BackSide, roughness: 0.5 })); b.visible = false; b.matrixAutoUpdate = false; // the back of the phone
     m.castShadow = true; scene.add(m, b); return { m, b };
   })();
   const textures = new Map(), loader = new THREE.TextureLoader();
   function texture(url) {
-    if (!textures.has(url)) { const t = loader.load(url, () => { api.dirty = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.generateMipmaps = true; textures.set(url, t); }
+    if (!textures.has(url)) { const t = loader.load(url, (x) => { renderer.initTexture(x); }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.generateMipmaps = true; textures.set(url, t); }
     return textures.get(url);
   }
 
@@ -169,7 +169,9 @@ export function createCrowd(canvas, { small }) {
   }
 
   const api = {
-    N, look: [0, 0], dirty: true, renderer,
+    N, look: [0, 0], renderer,
+    // the people and the phone appear later in the page: prepare them now, so that they do not stop the scroll when they do
+    warm() { const all = [bodies, heads, glass.m, glass.b, wall], was = all.map((m) => m.visible); all.forEach((m) => { m.visible = true; }); renderer.compile(scene, camera); all.forEach((m, i) => { m.visible = was[i]; }); },
     setBits, texture, resize,
     point(x, y, k) { pointer.x = x - W / 2; pointer.y = H / 2 - y; pointer.k = k; },
     restart(form, now) { const st = litOf(form); st.at = now; },
@@ -218,7 +220,7 @@ export function createCrowd(canvas, { small }) {
       if (glass.m.visible) {
         const m = new THREE.Matrix4(); put(m.elements, 0, [ph[0].x, ph[0].y, 0], ph[0].q, ph[0].s, ph[0].s, ph[0].s);
         const zoff = new THREE.Matrix4().makeTranslation(0, 0, 0.3); glass.m.matrix.copy(m).multiply(zoff); glass.b.matrix.copy(m).multiply(new THREE.Matrix4().makeTranslation(0, 0, -0.3));
-        const tx = texture(ph[2].screen); if (glass.m.material.map !== tx) { glass.m.material.map = tx; glass.m.material.needsUpdate = true; }
+        const tx = texture(ph[2].screen); if (glass.m.material.map !== tx) { glass.m.material.map = tx; }
         glass.m.material.opacity = ph[1];
       }
       // the page is just behind the object, whatever its depth

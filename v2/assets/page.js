@@ -94,7 +94,7 @@ function fit(r, form, fill = 0.94, mode) {
   const s = (mode === 'wide' ? r.width / form.w : Math.min(r.width / form.w, r.height / form.h)) * fill;
   return { x: r.left + r.width / 2 - innerWidth / 2, y: innerHeight / 2 - (r.top + r.height / 2), s };
 }
-const FRONT = [[0xef5b25, 0x16243d], [0xe23b2e, 0x14110f], [0xc9a24a, 0xf3e7e0]];
+const FRONT = [[0xef5b25, 0x16243d], [0x1b1813, 0xf3ecd9], [0xc9a24a, 0xf3e7e0]];
 async function build() {
   const f = forms, small = narrow(); wide = !small;
   await Promise.all(['700 40px "Funnel Display"', '800 40px "Funnel Display"'].map((x) => document.fonts.load(x)));
@@ -216,7 +216,7 @@ showApp(); showPlan(2); onScroll();
     crowd = c.createCrowd(canvas, { small: narrow() });
     crowd.resize(innerWidth, viewH(), ratio); lastW = innerWidth; lastH = innerHeight;
     await build();
-    T.screens.forEach((s) => Object.values(s).forEach(crowd.texture));
+    T.screens.forEach((s) => Object.values(s).forEach(crowd.texture)); crowd.warm();
     phase = Math.round(target());
     root.classList.add('gl'); last = performance.now(); heroWave = clock + 4; kick();
     setTimeout(() => { heroWord(); kick(); }, reduced ? 0 : 500);
